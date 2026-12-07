@@ -1,0 +1,38 @@
+digraph CinemaTicketBookingSystem {
+  graph [rankdir=LR, splines=ortho, nodesep=0.55, ranksep=0.9, fontname="Arial", label="CASE 12 — Cinema Ticket Booking System", labelloc=t];
+  node [shape=record, style="rounded,filled", fillcolor="#EAF2F8", color="#34495E", fontname="Arial", fontsize=9];
+  edge [color="#566573", fontname="Arial", fontsize=8];
+
+  cinemas [label="{cinemas|PK cinema_id|name\laddress\lcity\lphone\lemail\l}"];
+  halls [label="{halls|PK hall_id|FK cinema_id\lhall_name\lcapacity\l}"];
+  seats [label="{seats|PK seat_id|FK hall_id\lrow_number\lseat_number\lseat_type\l}"];
+  movies [label="{movies|PK movie_id|title\lduration_minutes\lage_rating\lrelease_date\l}"];
+  genres [label="{genres|PK genre_id|name\l}"];
+  movie_genres [label="{movie_genres|PK/FK movie_id\lPK/FK genre_id\l}"];
+  sessions [label="{sessions|PK session_id|FK movie_id\lFK hall_id\lFK employee_id\lstart_time\lend_time\lbase_price\l}"];
+  customers [label="{customers|PK customer_id|first_name\llast_name\lemail\lphone\l}"];
+  bookings [label="{bookings|PK booking_id|FK customer_id\lFK session_id\lFK discount_id\lstatus\lbooking_time\l}"];
+  tickets [label="{tickets|PK ticket_id|FK booking_id\lFK session_id\lFK hall_id, seat_id\lFK ticket_type_id\lprice\lstatus\l}"];
+  ticket_types [label="{ticket_types|PK ticket_type_id|type_name\lprice_multiplier\l}"];
+  payments [label="{payments|PK payment_id|FK booking_id\lFK customer_id\lamount\lpayment_method\lpayment_status\l}"];
+  discounts [label="{discounts|PK discount_id|name\ldiscount_percent\lvalid_from\lvalid_to\l}"];
+  employees [label="{employees|PK employee_id|FK cinema_id\lfirst_name\llast_name\lposition\l}"];
+
+  cinemas -> halls [label="1 : N"];
+  halls -> seats [label="1 : N"];
+  movies -> sessions [label="1 : N"];
+  halls -> sessions [label="1 : N"];
+  movies -> movie_genres [label="1 : N"];
+  genres -> movie_genres [label="1 : N"];
+  customers -> bookings [label="1 : N"];
+  sessions -> bookings [label="1 : N"];
+  discounts -> bookings [label="1 : N"];
+  bookings -> tickets [label="1 : N"];
+  sessions -> tickets [label="1 : N"];
+  seats -> tickets [label="1 : N"];
+  ticket_types -> tickets [label="1 : N"];
+  bookings -> payments [label="1 : N"];
+  customers -> payments [label="1 : N"];
+  cinemas -> employees [label="1 : N"];
+  employees -> sessions [label="1 : N"];
+}
