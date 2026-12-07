@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinema Ticket Booking System — CASE 12</title>
+<style>
+:root{--bg:#101828;--panel:#1b273b;--ink:#f5f7fa;--muted:#aebccc;--teal:#2dd4bf;--orange:#fb923c;--pink:#f472b6;--blue:#60a5fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,Arial,sans-serif}
+.deck{max-width:1100px;margin:auto;padding:26px}.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:18px}
+.slide{display:none;min-height:68vh;padding:clamp(26px,5vw,64px);border-radius:24px;background:linear-gradient(135deg,#1b273b,#152236);border:1px solid #31425b;box-shadow:0 20px 70px #0004}
+.slide.active{display:block;animation:in .25s ease}@keyframes in{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{color:var(--teal);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:28px 0}h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:15px 0}
+.sub{color:var(--muted);font-size:clamp(17px,2vw,22px);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:34px}
+.card{background:#101a2b;border:1px solid #33445d;border-radius:16px;padding:22px}
+.card h3{margin:0 0 10px;font-size:18px}.card p{margin:0;color:var(--muted)}
+.pill{display:inline-block;padding:8px 16px;border-radius:99px;background:var(--teal);color:#102030;font-weight:800;margin-top:25px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:44px}
+.step{background:#101a2b;padding:18px;border-radius:14px;min-width:145px;flex:1}.step b{display:block;font-size:19px}.step small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:26px}td{padding:13px;border-bottom:1px solid #34445c}td:first-child{color:var(--teal);font-weight:700;width:30%}
+pre{white-space:pre-wrap;overflow:auto;background:#0a101c;border-radius:14px;padding:22px;color:#b9f5e9;font-size:14px}
+.controls{display:flex;align-items:center;justify-content:space-between;margin-top:18px;color:var(--muted)}
+button{border:0;border-radius:10px;padding:11px 18px;background:var(--teal);color:#102030;font-weight:800;cursor:pointer}button:disabled{opacity:.35;cursor:default}
+.counter{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.deck{padding:12px}.slide{min-height:75vh;padding:24px}.flow{display:grid;grid-template-columns:1fr 1fr}}
+</style></head><body><main class="deck">
+<div class="top"><span>CASE 12 · POSTGRESQL DATABASE PROJECT</span><span>Используй ← → для переключения</span></div>
+<section class="slide active"><div class="kicker">Database project / PostgreSQL</div><h1>Cinema Ticket<br>Booking System</h1><p class="sub">От расписания сеансов до последнего свободного места.</p><span class="pill">CASE 12</span><p style="margin-top:60px;color:var(--muted)">PostgreSQL · pgAdmin 4 · SQL</p></section>
+<section class="slide"><div class="kicker">01 / почему этот проект</div><h2>Кинотеатр — это не только фильмы</h2><p class="sub">За одним билетом стоит целая цепочка связанных данных.</p><div class="grid">
+<div class="card"><h3 style="color:var(--teal)">01 · Расписание</h3><p>Какой фильм идёт, в каком зале и во сколько начинается сеанс?</p></div>
+<div class="card"><h3 style="color:var(--orange)">02 · Места</h3><p>Какие места свободны, какие забронированы и кому они принадлежат?</p></div>
+<div class="card"><h3 style="color:var(--pink)">03 · Оплата</h3><p>Сколько билетов продано, какие скидки применены и сколько получено?</p></div></div></section>
+<section class="slide"><div class="kicker">02 / как это работает</div><h2>Путь одного зрителя</h2><p class="sub">База связывает действия клиента с расписанием и финансовыми записями.</p><div class="flow">
+<div class="step"><b>01 · Выбор</b><small>Фильм и сеанс</small></div><div class="step"><b>02 · Место</b><small>Свободное кресло</small></div><div class="step"><b>03 · Бронь</b><small>Запись клиента</small></div><div class="step"><b>04 · Билет</b><small>Тип и стоимость</small></div><div class="step"><b>05 · Оплата</b><small>Фиксация платежа</small></div></div></section>
+<section class="slide"><div class="kicker">03 / структура данных</div><h2>14 таблиц. Одна система.</h2><p class="sub">Таблицы сгруппированы по смыслу — так проще понимать структуру и связи.</p><table>
+<tr><td>Кинотеатр</td><td>cinemas · halls · seats</td></tr><tr><td>Контент</td><td>movies · genres · movie_genres</td></tr><tr><td>Расписание</td><td>sessions · employees</td></tr><tr><td>Клиенты</td><td>customers · bookings · tickets</td></tr><tr><td>Деньги</td><td>ticket_types · payments · discounts</td></tr></table></section>
+<section class="slide"><div class="kicker">04 / целостность данных</div><h2>Не просто хранить данные — сохранять порядок</h2><div class="grid">
+<div class="card"><h3 style="color:var(--teal)">Уникальность места</h3><p>Одно место нельзя продать дважды на один сеанс.</p></div>
+<div class="card"><h3 style="color:var(--orange)">Проверка значений</h3><p>Цена не может быть отрицательной, скидка — больше 100%.</p></div>
+<div class="card"><h3 style="color:var(--blue)">Связи сущностей</h3><p>Билет связан с реальным сеансом, залом, местом и типом билета.</p></div>
+<div class="card"><h3 style="color:var(--pink)">Индексы</h3><p>Ускоряют поиск сеансов, бронирований и платежей.</p></div></div></section>
+<section class="slide"><div class="kicker">05 / аналитика</div><h2>Из записей — в решения</h2><p class="sub">Три отчёта отвечают на вопросы, важные для управления кинотеатром.</p><div class="grid">
+<div class="card"><h3 style="color:var(--teal)">BOX OFFICE</h3><p>Какие фильмы приносят больше выручки?<br><br>Сумма стоимости проданных билетов.</p></div>
+<div class="card"><h3 style="color:var(--orange)">ЗАПОЛНЯЕМОСТЬ</h3><p>Какие сеансы собирают больше зрителей?<br><br>Проданные места / активные места × 100%.</p></div>
+<div class="card"><h3 style="color:var(--pink)">ПОПУЛЯРНОЕ ВРЕМЯ</h3><p>Когда зрители чаще приходят в кино?<br><br>Количество билетов по часу начала.</p></div></div></section>
+<section class="slide"><div class="kicker">06 / SQL в действии</div><h2>Как выглядит аналитика в SQL</h2><p class="sub">Пример: рейтинг фильмов по кассовой выручке.</p><pre>WITH movie_revenue AS (
+  SELECT m.title, SUM(t.price) AS revenue
+  FROM movies m
+  JOIN sessions s ON s.movie_id = m.movie_id
+  JOIN tickets t ON t.session_id = s.session_id
+  GROUP BY m.title
+)
+SELECT title, revenue,
+       RANK() OVER (ORDER BY revenue DESC) AS place
+FROM movie_revenue;</pre><p class="sub">JOIN объединяет данные, а RANK() ранжирует фильмы по выручке.</p></section>
+<section class="slide"><div class="kicker">07 / итог</div><h2>Что даёт эта система?</h2><div class="grid"><div class="card"><h3>Управление</h3><p>Расписание, залы и места.</p></div><div class="card"><h3>Продажи</h3><p>Билеты, скидки и платежи.</p></div><div class="card"><h3>Аналитика</h3><p>Выручка и спрос зрителей.</p></div></div><h2 style="margin-top:55px;color:var(--teal)">Спасибо! Вопросы?</h2></section>
+<div class="controls"><button id="prev" disabled>← Назад</button><span class="counter" id="count">1 / 8</span><button id="next">Далее →</button></div>
+</main><script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,j)=>s.classList.toggle('active',j===i));document.getElementById('count').textContent=(i+1)+' / '+slides.length;document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===slides.length-1}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(i+1);if(e.key==='ArrowLeft')show(i-1)});
+</script></body></html>
