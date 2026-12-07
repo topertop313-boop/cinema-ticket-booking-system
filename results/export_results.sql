@@ -1,3 +1,0 @@
--- CASE 12: Cinema Ticket Booking System
--- Add the result-export statements used by the completed project here.
--- Keep this file consistent with the actual schema and analytical queries.
