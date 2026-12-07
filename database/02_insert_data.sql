@@ -2,7 +2,7 @@
 -- Run after 01_create_tables.sql.
 
 INSERT INTO cinemas (name, address, city, phone, email) VALUES
-('CineMax Dostyk', 'Dostyk Avenue ೆಯಲ್ಲಿ 100', 'Almaty', '+7-727-111-1111', 'dostyk@cinemax.example'),
+('CineMax Dostyk', 'Dostyk Avenue 100', 'Almaty', '+7-727-111-1111', 'dostyk@cinemax.example'),
 ('CineMax Mega', 'Rozybakiev Street 247A', 'Almaty', '+7-727-222-2222', 'mega@cinemax.example'),
 ('Cinema Astana', 'Kabanbay Batyr Avenue 21', 'Astana', '+7-717-333-3333', 'astana@cinema.example');
 
